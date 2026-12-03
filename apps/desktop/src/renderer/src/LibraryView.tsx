@@ -1,4 +1,4 @@
-import type { Dispatch, ReactNode, SetStateAction } from 'react'
+import { useState, type Dispatch, type ReactNode, type SetStateAction } from 'react'
 import {
   ArrowRight,
   ChevronLeft,
@@ -13,13 +13,15 @@ import {
   X,
   CheckSquare,
   Trash2,
-  Shuffle
+  Shuffle,
+  Share2
 } from 'lucide-react'
 import { MAX_BATCH_SIZE, type Account, type Work, type QueueState } from '../../shared/contracts'
 import type { Library } from './useLibrary'
 import { Select } from './Select'
 import { useDragSelection } from './useDragSelection'
 import { CoverArtwork } from './CoverArtwork'
+import { WorkLinksDialog } from './WorkLinksDialog'
 
 type Props = {
   header: ReactNode
@@ -67,6 +69,7 @@ export function LibraryView({
   continuePlayback,
   dismissPlayback
 }: Props) {
+  const [sharedIds, setSharedIds] = useState<string[] | null>(null)
   const {
     search,
     type,
@@ -223,6 +226,10 @@ export function LibraryView({
               <button disabled={!selection.ids.size || busy} onClick={selection.clear}>
                 清空选择
               </button>
+              <button disabled={!selection.ids.size} onClick={() => setSharedIds([...selection.ids])}>
+                <Share2 size={14} />
+                批量分享
+              </button>
               {!readOnly && (
                 <button disabled={!selection.ids.size || mutationBusy} onClick={remove}>
                   <Trash2 size={14} />
@@ -243,6 +250,7 @@ export function LibraryView({
             </div>
           )}
         </div>
+        {sharedIds && <WorkLinksDialog workIds={sharedIds} close={() => setSharedIds(null)} />}
         <div className="library-grid-area" ref={library.gridArea}>
           {sort !== 'liked' && page.yearsUnavailable && !library.loadError && (
             <div className="library-load-error" role="status" aria-label="年份筛选提示">

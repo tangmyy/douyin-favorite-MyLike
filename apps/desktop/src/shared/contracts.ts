@@ -170,6 +170,7 @@ export const commands = {
   checkDatabase: z.object({}),
   copyDiagnostics: z.object({}),
   copyWorkLink: z.object({ workId: workIdSchema }),
+  copyWorkLinks: z.object({ workIds: z.array(workIdSchema).min(1).max(100_000) }),
   openReleases: z.object({}),
   backup: z.object({}),
   dataInfo: z.object({ accountId: idSchema.nullable() }),
@@ -408,6 +409,7 @@ export interface Outputs {
   checkDatabase: { ok: boolean; checkedAt: number; issues: number }
   copyDiagnostics: null
   copyWorkLink: null
+  copyWorkLinks: null
   openReleases: null
   favoritesStart: FavoritesTask
   favoritesProbe: { stage: string; count: number; skipped: number; hasMore: boolean }

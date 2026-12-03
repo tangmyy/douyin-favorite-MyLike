@@ -808,6 +808,9 @@ export class Application {
       case 'copyWorkLink':
         await clipboard.writeText(douyinWorkLink(input.workId))
         return null
+      case 'copyWorkLinks':
+        await clipboard.writeText(input.workIds.map(douyinWorkLink).join('\n'))
+        return null
       case 'openReleases':
         try {
           await shell.openExternal('https://github.com/Hannah2227/douyin-favorite-MyLike/releases')
