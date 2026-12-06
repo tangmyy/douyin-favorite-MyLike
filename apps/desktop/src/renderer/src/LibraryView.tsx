@@ -14,9 +14,9 @@ import {
   FolderOpen,
   Trash2,
   Shuffle,
-  Share2
+  Share2,
   Copy,
-  FolderInput,
+  FolderInput
 } from 'lucide-react'
 import type { Account, LocalTransfer, Work, QueueState } from '../../shared/contracts'
 import type { Library } from './useLibrary'
@@ -173,54 +173,6 @@ export function LibraryView({
                 ]}
                 onChange={(value) => setMonth(value ? Number(value) : null)}
               />
-            )}
-          </div>
-        </div>
-        <div className="library-list-toolbar" ref={library.toolbar}>
-          <div className="list-caption">
-            <span>
-              {querying
-                ? '正在查询…'
-                : library.loadError && !page.items.length
-                  ? '读取失败'
-                  : `${page.total} 条内容`}
-            </span>
-            <div className="list-actions">
-              {exportMobileLibrary && (
-                <button disabled={busy} onClick={exportMobileLibrary}>
-                  <ArrowDownToLine size={15} />
-                  导出清单
-                </button>
-              )}
-              <button
-                disabled={!page.total || busy}
-                onClick={selection.enabled ? selection.clear : selection.enable}
-              >
-                <CheckSquare size={15} />
-                {selection.enabled ? '退出选择' : '批量选择'}
-              </button>
-            </div>
-          </div>
-          {selection.enabled && (
-            <div className="batch-bar" aria-label="批量操作">
-              <strong aria-live="polite">已选 {selection.ids.size} 条</strong>
-              <button disabled={busy || querying} onClick={selectAll}>
-                {page.total > MAX_BATCH_SIZE ? `选择前 ${MAX_BATCH_SIZE} 条` : '选择全部筛选结果'}
-              </button>
-              <button
-                disabled={busy || querying || !page.total}
-                title={`选中当前筛选结果中未选的作品，最多 ${MAX_BATCH_SIZE} 条`}
-                onClick={invertSelection}
-              >
-                反选
-              </button>
-              <button disabled={!selection.ids.size || busy} onClick={selection.clear}>
-                清空选择
-              </button>
-              <button disabled={!selection.ids.size} onClick={() => setSharedIds([...selection.ids])}>
-                <Share2 size={14} />
-                批量分享
-              </button>
               {!readOnly && (
                 <Select
                   label="排序方式"
@@ -235,7 +187,6 @@ export function LibraryView({
             </div>
           )}
         </div>
-        {sharedIds && <WorkLinksDialog workIds={sharedIds} close={() => setSharedIds(null)} />}
         {hasScope && (
           <div className="library-list-toolbar" ref={library.toolbar}>
             <div className="list-caption">
@@ -278,6 +229,10 @@ export function LibraryView({
                 <button disabled={!selection.ids.size || busy} onClick={selection.clear}>
                   清空选择
                 </button>
+                <button disabled={!selection.ids.size} onClick={() => setSharedIds([...selection.ids])}>
+                  <Share2 size={14} />
+                  批量分享
+                </button>
                 {addToLocal && (
                   <button disabled={!selection.ids.size || busy} onClick={addToLocal}>
                     <FolderOpen size={15} />
@@ -316,6 +271,7 @@ export function LibraryView({
             )}
           </div>
         )}
+        {sharedIds && <WorkLinksDialog workIds={sharedIds} close={() => setSharedIds(null)} />}
         <div className="library-grid-area" ref={library.gridArea}>
           {sort !== 'liked' && page.yearsUnavailable && !library.loadError && (
             <div className="library-load-error" role="status" aria-label="年份筛选提示">
